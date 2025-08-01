@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>mapsearcher</title>
+  <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  <link rel="stylesheet" href="{% static 'filters.css' %}" />
+</head>
+<body>
+  <h1>mapsearcher</h1>
+  {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <div class="alert {% if message.tags %}{{ message.tags }}{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+  {% if not username %}
+  <form id="usernameForm" method="post">
+    {% csrf_token %}
+    <div class="filter-group">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" required />
+  <button type="submit" class="btn">Set Username</button>
+    </div>
+    
+  </form>
+{% endif %}
+  <button id="toggleFilters" class="btn">Show Filters</button>
+
+  <div class="filters" id="filtersPanel" style="display:none;">
+    
+    <!-- Filter: Difficulty -->
+    <div class="filter-group">
+      <label>Difficulty Rating</label>
+      <div class="slider-container">
+        <input type="range" id="minDifficulty" min="0" max="15" step="0.1" value="0" />
+        <input type="range" id="maxDifficulty" min="0" max="15" step="0.1" value="15" />
+        <div class="slider-bar" id="difficultyBar"></div>
+      </div>
+      <div class="filter-labels">
+        <span>Min: <span id="minDifficultyVal">0.0</span></span>
+        <span>Max: <span id="maxDifficultyVal">15.0</span></span>
+      </div>
+    </div>
+
+    <!-- Filter: Length -->
+    <div class="filter-group">
+      <label>Length (sec)</label>
+      <div class="slider-container">
+        <input type="range" id="minLength" min="0" max="3600" step="1" value="0" />
+        <input type="range" id="maxLength" min="0" max="3600" step="1" value="3600" />
+        <div class="slider-bar" id="lengthBar"></div>
+      </div>
+      <div class="filter-labels">
+        <span>Min: <span id="minLengthVal">0</span></span>
+        <span>Max: <span id="maxLengthVal">3600</span></span>
+      </div>
+    </div>
+
+    <!-- Filter: BPM -->
+    <div class="filter-group">
+      <label>BPM</label>
+      <div class="slider-container">
+        <input type="range" id="minBPM" min="0" max="300" step="1" value="0" />
+        <input type="range" id="maxBPM" min="0" max="300" step="1" value="300" />
+        <div class="slider-bar" id="bpmBar"></div>
+      </div>
+      <div class="filter-labels">
+        <span>Min: <span id="minBPMVal">0</span></span>
+        <span>Max: <span id="maxBPMVal">300</span></span>
+      </div>
+    </div>
+
+    <!-- Other filters -->
+    <div class="filter-group"><label>AR</label><div class="slider-container"><input type="range" id="minAR" min="0" max="11" step="0.1" value="0" /><input type="range" id="maxAR" min="0" max="11" step="0.1" value="11" /><div class="slider-bar" id="arBar"></div></div><div class="filter-labels"><span>Min: <span id="minARVal">0.0</span></span><span>Max: <span id="maxARVal">11.0</span></span></div></div>
+    <div class="filter-group"><label>CS</label><div class="slider-container"><input type="range" id="minCS" min="0" max="11" step="0.1" value="0" /><input type="range" id="maxCS" min="0" max="11" step="0.1" value="11" /><div class="slider-bar" id="csBar"></div></div><div class="filter-labels"><span>Min: <span id="minCSVal">0.0</span></span><span>Max: <span id="maxCSVal">11.0</span></span></div></div>
+    <div class="filter-group"><label>OD</label><div class="slider-container"><input type="range" id="minOD" min="0" max="11" step="0.1" value="0" /><input type="range" id="maxOD" min="0" max="11" step="0.1" value="11" /><div class="slider-bar" id="odBar"></div></div><div class="filter-labels"><span>Min: <span id="minODVal">0.0</span></span><span>Max: <span id="maxODVal">11.0</span></span></div></div>
+    <div class="filter-group"><label>HP</label><div class="slider-container"><input type="range" id="minHP" min="0" max="11" step="0.1" value="0" /><input type="range" id="maxHP" min="0" max="11" step="0.1" value="11" /><div class="slider-bar" id="hpBar"></div></div><div class="filter-labels"><span>Min: <span id="minHPVal">0.0</span></span><span>Max: <span id="maxHPVal">11.0</span></span></div></div>
+
+    <button id="applyFilters" class="btn">Apply Filters</button>
+  </div>
+
+  <div class="container" id="mapsContainer">
+    {% for map in cached_value.Maps %}
+      <a href="https://osu.ppy.sh/beatmapsets/{{ map.beatmapset_id }}#osu/{{ map.beatmap_id }}" class="card" target="_blank"
+         data-difficulty="{{ map.difficulty_rating }}"
+         data-length="{{ map.length }}"
+         data-bpm="{{ map.bpm }}"
+         data-ar="{{ map.ar }}"
+         data-cs="{{ map.cs }}"
+         data-od="{{ map.od }}"
+         data-hp="{{ map.hp }}"
+         data-mode="{{ map.mode }}"
+      >
+        <img src="{{ map.cover_id }}" alt="Cover {{ map.version }}" />
+        <div class="card-content">
+          <div class="card-title">{{ map.version }}</div>
+          <div class="mode">Mode: {{ map.mode }}</div>
+          <div class="difficulty">Difficulty: {{ map.difficulty_rating }}</div>
+          <div class="stats">
+            <div class="stat-item">Combo: {{ map.combo }}</div>
+            <div class="stat-item">Length: {{ map.length }} sec</div>
+            <div class="stat-item">BPM: {{ map.bpm }}</div>
+            <div class="stat-item">AR: {{ map.ar }}</div>
+            <div class="stat-item">CS: {{ map.cs }}</div>
+            <div class="stat-item">OD: {{ map.od }}</div>
+            <div class="stat-item">HP: {{ map.hp }}</div>
+          </div>
+        </div>
+      </a>
+    {% empty %}
+      <p>Provide username please</p>
+    {% endfor %}
+  </div>
+
+  <script src="{% static 'filters.js' %}"></script>
+</body>
+</html>

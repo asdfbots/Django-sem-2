@@ -1,0 +1,98 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #ffe6f0;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #cc0052;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #fff0f6;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 12px rgba(204, 0, 82, 0.2);
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(204, 0, 82, 0.4);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 2px solid #cc0052;
+}
+
+.card-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #cc0052;
+}
+
+.difficulty {
+  color: #e60073;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.stats {
+  font-size: 0.9em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.stat-item {
+  background: #ffd6eb;
+  border-radius: 4px;
+  padding: 4px 8px;
+  color: #b3004a;
+}
+
+
+.alert {
+  padding: 12px;
+  margin: 10px auto;
+  width: 90%;
+  border-radius: 5px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.alert.error {
+  background-color: #f44336;
+  color: white;
+}
+
+.alert.success {
+  background-color: #4CAF50;
+  color: white;
+}

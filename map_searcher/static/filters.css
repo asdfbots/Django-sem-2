@@ -1,0 +1,110 @@
+/* --- Стили для слайдеров (раньше были в HTML) --- */
+.slider-container input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: none;
+  position: absolute;
+  height: 8px;
+  border-radius: 5px;
+  background: transparent;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.slider-container input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 20px;
+  height: 20px;
+  background: #cc0052;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #90003a;
+  margin-top: -6px;
+  position: relative;
+  z-index: 2;
+  transition: background 0.3s ease;
+}
+
+.slider-container input[type=range]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #cc0052;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #90003a;
+  position: relative;
+  z-index: 2;
+  transition: background 0.3s ease;
+}
+
+.slider-container input[type=range]:focus::-webkit-slider-thumb {
+  background: #e60073;
+  border-color: #b3004a;
+}
+
+.slider-container input[type=range]:focus::-moz-range-thumb {
+  background: #e60073;
+  border-color: #b3004a;
+}
+
+/* Фон полосы между двумя ползунками */
+.slider-bar {
+  position: absolute;
+  height: 8px;
+  border-radius: 5px;
+  background: #cc0052;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  left: 0;
+  right: 0;
+  /* width рассчитывается в JS */
+}
+
+
+/* --- Основные стили для фильтров (из старого filters.css) --- */
+body {
+  background-color: #ffe6f0;
+  font-family: sans-serif;
+}
+
+.btn {
+  padding: 8px 15px;
+  font-size: 16px;
+  background-color: #e60073;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.btn:hover {
+  background-color: #cc0066;
+}
+
+.slider-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 15px auto 30px auto; /* Скорректированы отступы */
+  height: 30px; /* Уменьшена высота для компактности */
+}
+
+/* Метки значений */
+.filter-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -15px; /* Поднимаем ближе к слайдеру */
+  font-weight: 600;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 14px;
+  color: #333;
+}

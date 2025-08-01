@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's your username?</title>
+</head>
+<body>
+    <h2>Enter your username</h2>
+    <form method="get" action="{% url 'user_rank' %}">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required />
+        <button type="submit">Дізнатися ранг</button>
+    </form>
+</body>
+</html>
